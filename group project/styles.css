@@ -1,0 +1,20 @@
+/* Custom styles for UCSC Resource Finder */
+
+:root {
+  --brand-blue: #0ea5e9;
+}
+
+/* Smooth scroll for anchor navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure the modal uses a consistent stacking context */
+#placeModal {
+  z-index: 9999;
+}
+
+/* Make sure the sticky header sits above all content */
+header {
+  z-index: 50;
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UCSC Resource Finder</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' };
+    </script>
+    <!-- Lucide Icons -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/esm/lucide.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="font-inter bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur shadow-sm">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <a href="#hero" class="flex items-center gap-3 text-xl font-semibold text-sky-700 dark:text-sky-300">
+          <img src="logo.webp" alt="UCSC Logo" class="h-10 w-10 rounded-lg bg-white p-1 shadow-sm dark:bg-slate-800" />
+          <div class="flex flex-col leading-tight">
+            <span class="text-base font-semibold">UCSC</span>
+            <span class="text-sm font-light text-slate-600 dark:text-slate-300">Resource Finder</span>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-4 md:flex">
+          <a href="#study-resources" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Study Resources</a>
+          <a href="#coding-websites" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Coding Sites</a>
+          <a href="#scholarships" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Scholarships</a>
+          <a href="#place-finder" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">UCSC Places</a>
+          <a href="#quiz" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Quiz</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" class="inline-flex items-center justify-center rounded-lg bg-sky-50 p-2 text-sky-700 hover:bg-sky-100 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700" aria-label="Toggle theme">
+            <i id="themeIcon" data-lucide="moon" class="h-5 w-5"></i>
+          </button>
+          <button id="mobileNavToggle" class="inline-flex items-center justify-center rounded-lg bg-sky-50 p-2 text-sky-700 hover:bg-sky-100 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 md:hidden">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileNav" class="hidden border-t border-slate-200 bg-white/90 dark:border-slate-800 dark:bg-slate-950/90 md:hidden">
+        <div class="flex flex-col px-4 py-2">
+          <a href="#study-resources" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Study Resources</a>
+          <a href="#coding-websites" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Coding Sites</a>
+          <a href="#scholarships" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Scholarships</a>
+          <a href="#place-finder" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">UCSC Places</a>
+          <a href="#quiz" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Quiz</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="pb-20">
+      <!-- HERO -->
+      <section id="hero" class="relative flex items-center justify-center overflow-hidden bg-slate-900 text-white">
+        <div id="heroSlideshow" class="absolute inset-0">
+          <img
+            src="ucsc_cover.jpg"
+            alt="Campus background"
+            class="slide absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-1000"
+          />
+          <img
+            src="cover2.jpg"
+            alt="Campus background"
+            class="slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000"
+          />
+          <div class="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-transparent to-slate-900/80"></div>
+        </div>
+        <div class="relative mx-auto max-w-6xl px-4 py-28 text-center">
+          <h1 class="text-4xl font-bold tracking-tight md:text-5xl">UCSC Resource Finder</h1>
+          <p class="mt-4 max-w-2xl text-lg text-slate-100/90">
+            Explore study materials, coding platforms, scholarship portals, and campus hotspots — all in one place.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <a href="#study-resources" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-sky-900 shadow hover:bg-slate-100">
+              <i data-lucide="layers" class="mr-2 h-4 w-4"></i>
+              Explore Resources
+            </a>
+            <a href="#quiz" class="inline-flex items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-sky-400">
+              <i data-lucide="zap" class="mr-2 h-4 w-4"></i>
+              Take the Quiz
+            </a>
+            <button id="studentVoiceBtn" class="inline-flex items-center justify-center rounded-full bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-900 shadow hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+              <i data-lucide="message-square" class="mr-2 h-4 w-4"></i>
+              Student Voice
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH -->
+      <section class="mx-auto max-w-6xl px-4 pt-10">
+        <div class="rounded-2xl bg-white p-6 shadow-sm">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-xl font-semibold text-slate-900">Search all resources</h2>
+              <p class="mt-1 text-sm text-slate-600">Type to filter study cards and campus places instantly.</p>
+            </div>
+            <div class="flex w-full max-w-md items-center gap-3">
+              <i data-lucide="search" class="h-5 w-5 text-slate-500"></i>
+              <input
+                id="globalSearch"
+                type="search"
+                placeholder="Search for a resource or campus place..."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENT VOICE -->
+      <section id="student-voice" class="mx-auto max-w-6xl px-4 pt-14">
+        <div class="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-900">
+          <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Student Voice</h2>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Share feedback, ask questions, and see what others are talking about.</p>
+            </div>
+            <button id="openStudentVoice" class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-sky-500">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              Open Forum
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY RESOURCES -->
+      <section id="study-resources" class="mx-auto max-w-6xl px-4 pt-14">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <i data-lucide="book" class="h-5 w-5 text-sky-600 dark:text-sky-400"></i>
+              Study Resources
+            </h2>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Find curated academic resources to help you study smarter.</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-2 text-sm text-sky-700">
+              <i data-lucide="book" class="h-4 w-4"></i>
+              Categories
+            </span>
+          </div>
+        </div>
+        <div id="studyResourceGrid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <!-- CODING WEBSITES -->
+      <section id="coding-websites" class="mx-auto max-w-6xl px-4 pt-14">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-900">Free Coding Websites</h2>
+            <p class="mt-1 text-sm text-slate-600">Practical platforms to practice coding and interview challenges.</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-2 text-sm text-sky-700">
+              <i data-lucide="code" class="h-4 w-4"></i>
+              Practice & Learn
+            </span>
+          </div>
+        </div>
+        <div id="codingGallery" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <!-- SCHOLARSHIPS -->
+      <section id="scholarships" class="mx-auto max-w-6xl px-4 pt-14">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-900">Scholarship Links</h2>
+            <p class="mt-1 text-sm text-slate-600">Global scholarship portals for students seeking funding.</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-2 text-sm text-sky-700">
+              <i data-lucide="award" class="h-4 w-4"></i>
+              Apply Worldwide
+            </span>
+          </div>
+        </div>
+        <div class="mt-8 overflow-hidden rounded-2xl bg-white shadow-sm">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-500">
+              <tr>
+                <th class="px-6 py-3">Program</th>
+                <th class="px-6 py-3">Description</th>
+                <th class="px-6 py-3">Website</th>
+              </tr>
+            </thead>
+            <tbody id="scholarshipTable" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- UCSC PLACE FINDER -->
+      <section id="place-finder" class="mx-auto max-w-6xl px-4 pt-14">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-900">UCSC Place Finder</h2>
+            <p class="mt-1 text-sm text-slate-600">Search campus buildings, lounges, and learning zones.</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-2 text-sm text-sky-700">
+              <i data-lucide="map-pin" class="h-4 w-4"></i>
+              Find anywhere
+            </span>
+          </div>
+        </div>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="placeCards"></div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="quiz" class="mx-auto max-w-6xl px-4 pt-14 pb-20">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-900">Quick Quiz</h2>
+            <p class="mt-1 text-sm text-slate-600">Test your knowledge with a short timed quiz.</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-2 text-sm text-sky-700">
+              <i data-lucide="clock" class="h-4 w-4"></i>
+              30s / question
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-2xl bg-white p-6 shadow-sm">
+          <div id="quizContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PLACE MODAL -->
+    <div id="placeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 px-4 py-8">
+      <div class="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-xl">
+        <button id="placeModalClose" class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-700 shadow hover:bg-slate-50">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+        <div class="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
+          <div>
+            <div class="aspect-[16/9] overflow-hidden rounded-xl bg-slate-100">
+              <img id="placeModalImage" src="https://via.placeholder.com/720x405" alt="Place photo" class="h-full w-full object-cover" />
+            </div>
+            <div class="mt-4 rounded-xl bg-slate-50 p-4">
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Floor Plan</h3>
+              <div class="mt-3 aspect-[4/3] overflow-hidden rounded-lg bg-white">
+                <img id="placeModalFloor" src="https://via.placeholder.com/720x540" alt="Floor plan" class="h-full w-full object-cover" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 id="placeModalTitle" class="text-2xl font-semibold text-slate-900"></h3>
+            <p id="placeModalDesc" class="mt-4 text-slate-600"></p>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-start gap-3">
+                <div class="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-sky-50 text-sky-700">
+                  <i data-lucide="map-pin" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-700">Location</h4>
+                  <p id="placeModalLocation" class="text-sm text-slate-600"></p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-sky-50 text-sky-700">
+                  <i data-lucide="info" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-700">Category</h4>
+                  <p id="placeModalCategory" class="text-sm text-slate-600"></p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button id="placeModalClose2" class="inline-flex items-center justify-center rounded-full bg-slate-100 px-6 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200">
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT VOICE MODAL -->
+    <div id="studentVoiceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 px-4 py-8">
+      <div class="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-xl dark:bg-slate-900">
+        <button id="studentVoiceClose" class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-700 shadow hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+        <div class="px-6 py-8">
+          <h3 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Student Voice</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Share feedback, ask questions, and see what others are talking about.</p>
+          <div class="mt-6 flex flex-col gap-4">
+            <div class="grid gap-3 md:grid-cols-2">
+              <input id="studentVoiceName" type="text" placeholder="Your name" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200" />
+              <input id="studentVoiceMessage" type="text" placeholder="Your message" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200" />
+            </div>
+            <button id="studentVoiceSubmit" class="inline-flex items-center justify-center rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-sky-500">
+              <i data-lucide="send" class="mr-2 h-4 w-4"></i>
+              Post Message
+            </button>
+          </div>
+          <div class="mt-8 space-y-4" id="studentVoiceList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div id="feedbackModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 px-4 py-8">
+      <div class="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-xl dark:bg-slate-900">
+        <button id="feedbackModalClose" class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-700 shadow hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+        <div class="px-6 py-8">
+          <h3 id="feedbackModalTitle" class="text-2xl font-semibold text-slate-900 dark:text-slate-100"></h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Ask a question or leave feedback about this resource.</p>
+          <div class="mt-6 flex flex-col gap-4">
+            <div class="grid gap-3 md:grid-cols-2">
+              <input id="feedbackInput" type="text" placeholder="Your comment" class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200" />
+            </div>
+            <button id="feedbackSubmit" class="inline-flex items-center justify-center rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-sky-500">
+              <i data-lucide="send" class="mr-2 h-4 w-4"></i>
+              Submit Feedback
+            </button>
+          </div>
+          <div class="mt-8 space-y-4" id="feedbackComments"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-t border-slate-200 bg-white py-10">
+      <div class="mx-auto max-w-6xl px-4 text-center">
+        <p class="text-sm text-slate-600">© <span id="currentYear"></span> UCSC Resource Finder. Built with Tailwind CSS and vanilla JavaScript.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
